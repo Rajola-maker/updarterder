@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Us | Our Love Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background: #1a0f1a;
+}
+
+/* Background layer - romantic, dreamy landscapes */
+#bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    transition: background-image 1.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    z-index: -2;
+}
+
+/* Soft romantic gradient - keeps images visible and text readable */
+#bg-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+}
+
+/* Window containers */
+.window {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.window.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.7s ease, visibility 0s linear 0s;
+    animation: riseSoft 0.8s ease-out;
+}
+
+@keyframes riseSoft {
+    from {
+        transform: translateY(25px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Typography - warm, intimate */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    font-style: italic;
+    background: linear-gradient(135deg, #fff0e0, #ffcfb5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.2px;
+}
+
+.romantic-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.3rem;
+    color: #ffc2a1;
+    margin-bottom: 0.75rem;
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+    font-weight: 600;
+}
+
+p {
+    color: rgba(255,248,240,0.96);
+    font-size: 1.08rem;
+    max-width: 580px;
+    margin: 1rem auto;
+    line-height: 1.7;
+    font-weight: 500;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
+    backdrop-filter: blur(1px);
+    padding: 0 1rem;
+}
+
+/* Form elements - soft and personal */
+input, textarea {
+    background: rgba(30, 20, 35, 0.75);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 190, 150, 0.7);
+    padding: 14px 24px;
+    color: #fff2e6;
+    border-radius: 60px;
+    width: 100%;
+    max-width: 380px;
+    outline: none;
+    margin: 12px auto;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+textarea {
+    border-radius: 28px;
+    resize: vertical;
+    min-height: 100px;
+    text-align: left;
+}
+
+input:focus, textarea:focus {
+    border-color: #ff9f7a;
+    box-shadow: 0 0 20px rgba(255, 159, 122, 0.4);
+    background: rgba(45, 30, 50, 0.85);
+    transform: scale(1.01);
+}
+
+/* Buttons - loving and elegant */
+.btn-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+button {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 200, 180, 0.9);
+    padding: 12px 32px;
+    color: #fff5ed;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+    font-family: 'Montserrat', sans-serif;
+}
+
+button:hover {
+    background: #c16a4a;
+    border-color: #ffe0cc;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.3);
+}
+
+button.special {
+    background: #b85c3a;
+    border-color: #ffcfb5;
+    animation: warmGlow 2.2s infinite;
+    box-shadow: 0 0 12px rgba(184, 92, 58, 0.5);
+}
+
+@keyframes warmGlow {
+    0% { box-shadow: 0 0 0 0 rgba(184, 92, 58, 0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(184, 92, 58, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(184, 92, 58, 0); }
+}
+
+/* Memory Cards Grid */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 90%;
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+.memory-card {
+    background: linear-gradient(145deg, rgba(160, 90, 70, 0.7), rgba(120, 60, 45, 0.85));
+    border: 2px solid #ffc8a8;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+    padding: 12px;
+    text-align: center;
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+    background: #c27a58;
+    border-color: #ffebd0;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.memory-emoji {
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+}
+
+.memory-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff2e0;
+    letter-spacing: 0.5px;
+}
+
+#reveal-img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffc29c;
+    margin: 20px auto;
+    display: none;
+    animation: popGentle 0.6s cubic-bezier(0.2, 1.1, 0.4, 1);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+@keyframes popGentle {
+    0% { transform: scale(0) rotate(-3deg); opacity: 0; }
+    80% { transform: scale(1.02); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* Floating elements - hearts and stars */
+.floating-love {
+    position: absolute;
+    pointer-events: none;
+    z-index: 999;
+    animation: floatSweet 5s linear forwards;
+}
+
+@keyframes floatSweet {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1);
+        opacity: 0;
+    }
+}
+
+.copyright {
+    position: absolute;
+    bottom: 18px;
+    font-size: 0.65rem;
+    color: #ffded0;
+    text-shadow: 1px 1px 4px black;
+    background: rgba(0,0,0,0.2);
+    padding: 4px 14px;
+    border-radius: 30px;
+    backdrop-filter: blur(2px);
+}
+
+.window::-webkit-scrollbar {
+    width: 3px;
+}
+.window::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2);
+}
+.window::-webkit-scrollbar-thumb {
+    background: #c27a58;
+    border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+    h1 { font-size: 2rem; }
+    .romantic-text { font-size: 1.7rem; }
+    .memory-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    button { padding: 10px 20px; font-size: 0.75rem; }
+    p { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Romantic background music - our song vibe -->
+<audio id="love-music" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_8b4e2c3a0c.mp3?filename=romantic-guitar-140312.mp3" type="audio/mpeg">
+</audio>
+
+<div id="bg-layer"></div>
+
+<!-- JOURNEY WINDOWS - Relationship Celebration -->
+<div id="w1" class="window active" data-bg="https://images.pexels.com/photos/2065200/pexels-photo-2065200.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">My Love,</div>
+    <h1>Our Story, Our Forever</h1>
+    <p>Every moment with you is a page in the most beautiful book ever written. Today, let's celebrate us — the laughter, the whispers, the way your hand fits perfectly in mine.</p>
+    <button onclick="startOurJourney()">Begin Our Journey 💕</button>
+    <div class="copyright">✦ yours, always ✦</div>
+</div>
+
+<div id="w2" class="window" data-bg="https://images.pexels.com/photos/1048099/pexels-photo-1048099.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">To The One I Adore</div>
+    <h1>What I Call You</h1>
+    <p>There are a thousand names for you in my heart. But tell me — what makes you smile when I say it?</p>
+    <input type="text" id="v_nickname" placeholder="Your favorite nickname...">
+    <button onclick="validateNext('v_nickname', 'w3')">That's My Favorite Sound</button>
+</div>
+
+<div id="w3" class="window" data-bg="https://images.pexels.com/photos/1445416/pexels-photo-1445416.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">The Beginning</div>
+    <h1>How We Found Each Other</h1>
+    <p>Tell me the moment you knew this was different. The moment your heart whispered, "this is it."</p>
+    <textarea id="v_memory" placeholder="Our first spark..."></textarea>
+    <button onclick="validateNext('v_memory', 'w4')">I Remember It Like Yesterday</button>
+</div>
+
+<div id="w4" class="window" data-bg="https://images.pexels.com/photos/1267696/pexels-photo-1267696.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>What Makes Us, Us?</h1>
+    <p>Is it the way we laugh until we cry? The silence that speaks volumes? Choose what defines our love.</p>
+    <div class="btn-group">
+        <button class="special" onclick="next('w5')">Our Inside Jokes 😂</button>
+        <button class="special" onclick="next('w5')">The Way We Understand Each Other 💭</button>
+        <button class="special" onclick="next('w5')">Every Little Moment Together ✨</button>
+    </div>
+</div>
+
+<div id="w5" class="window" data-bg="https://images.pexels.com/photos/1122859/pexels-photo-1122859.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>Our Favorite Place</h1>
+    <p>Where in the world do you feel closest to me? A cozy café? A sunset spot? Or maybe it's wherever we are together.</p>
+    <input type="text" id="v_place" placeholder="Our special place...">
+    <button onclick="validateNext('v_place', 'w6')">That's Our Sanctuary</button>
+</div>
+
+<div id="w6" class="window" data-bg="https://images.pexels.com/photos/1128780/pexels-photo-1128780.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">What I Love About You</div>
+    <h1>The Thing That Makes My Heart Skip</h1>
+    <p>Tell me something about yourself that you know makes me fall for you all over again.</p>
+    <textarea id="v_love" placeholder="What do you think I adore most about you?"></textarea>
+    <button onclick="validateNext('v_love', 'w7')">That's Why I'm Yours</button>
+</div>
+
+<div id="w7" class="window" data-bg="https://images.pexels.com/photos/2574803/pexels-photo-2574803.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>A Promise Between Us</h1>
+    <p>Share a small promise — something only we share. A secret dream, a future plan, a whisper for our tomorrow.</p>
+    <textarea id="v_promise" placeholder="I promise you that..."></textarea>
+    <button onclick="validateNext('v_promise', 'w8')">Lock It In My Heart</button>
+</div>
+
+<div id="w8" class="window" data-bg="https://images.pexels.com/photos/2462015/pexels-photo-2462015.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>Our Sacred Word</h1>
+    <p>To unlock the treasury of our love, type the word that connects us: "forever us"</p>
+    <input type="text" id="v_pass" placeholder="✧ our secret word ✧">
+    <button onclick="checkPass()">Open Our Treasury</button>
+</div>
+
+<div id="w10" class="window" data-bg="https://images.pexels.com/photos/2078963/pexels-photo-2078963.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1 id="treasure-title">💝 Our Love Treasury 💝</h1>
+    <p>Each memory holds a piece of our story. Choose one, and let me remind you how beautiful we are.</p>
+    <img id="reveal-img" src="" alt="Our precious memory">
+    <div class="memory-grid" id="memoryGrid"></div>
+    <button id="shareBtn" style="display:none" class="special" onclick="shareOurLove()">💌 Share This With Me 💌</button>
+</div>
+
+<div id="n1" class="window" data-bg="https://images.pexels.com/photos/1658967/pexels-photo-1658967.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>My Love, Always</h1>
+    <p>No matter what, you are my favorite person. Let's keep writing our story.</p>
+    <button onclick="next('n2')">Always & Forever</button>
+</div>
+
+<div id="n2" class="window" data-bg="https://images.pexels.com/photos/1516680/pexels-photo-1516680.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>Just One More Thing</h1>
+    <p>Tell me something you want us to do together soon — a date, an adventure, a quiet night.</p>
+    <textarea id="v_future" placeholder="Our next adventure..."></textarea>
+    <button onclick="sendOurWish()">Send It With Love</button>
+</div>
+
+<script>
+    // ========= CONFIGURATION ==========
+    const myPhone = "255676195192"; // Your WhatsApp number
+    let selectedMemory = "";
+    let musicStarted = false;
+    
+    // Beautiful backgrounds for each window
+    const bgCollection = {
+        w1: "https://images.pexels.com/photos/2065200/pexels-photo-2065200.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w2: "https://images.pexels.com/photos/1048099/pexels-photo-1048099.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w3: "https://images.pexels.com/photos/1445416/pexels-photo-1445416.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w4: "https://images.pexels.com/photos/1267696/pexels-photo-1267696.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w5: "https://images.pexels.com/photos/1122859/pexels-photo-1122859.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w6: "https://images.pexels.com/photos/1128780/pexels-photo-1128780.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w7: "https://images.pexels.com/photos/2574803/pexels-photo-2574803.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w8: "https://images.pexels.com/photos/2462015/pexels-photo-2462015.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w10: "https://images.pexels.com/photos/2078963/pexels-photo-2078963.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        n1: "https://images.pexels.com/photos/1658967/pexels-photo-1658967.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        n2: "https://images.pexels.com/photos/1516680/pexels-photo-1516680.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    };
+    
+    function setBackground(url) {
+        document.getElementById('bg-layer').style.backgroundImage = `url('${url}')`;
+    }
+    
+    setBackground(bgCollection.w1);
+    
+    function playRomanticMusic() {
+        const music = document.getElementById('love-music');
+        if (music && !musicStarted) {
+            music.volume = 0.4;
+            music.play().catch(e => console.log("interaction needed"));
+            musicStarted = true;
+        }
+    }
+    
+    function startOurJourney() {
+        playRomanticMusic();
+        next('w2');
+        spawnFloatingHearts(15);
+    }
+    
+    function next(windowId) {
+        document.querySelectorAll('.window').forEach(win => win.classList.remove('active'));
+        const target = document.getElementById(windowId);
+        target.classList.add('active');
+        const bgUrl = bgCollection[windowId] || bgCollection.w1;
+        setBackground(bgUrl);
+        for(let i = 0; i < 6; i++) setTimeout(() => spawnLoveElement(), i * 130);
+    }
+    
+    function validateNext(inputId, nextId) {
+        const val = document.getElementById(inputId).value.trim();
+        if(val === "") {
+            alert("💖 My love, share something with me... anything from your heart.");
+        } else if(val.length < 2) {
+            alert("🌸 A little more, darling. I want to feel your words.");
+        } else {
+            next(nextId);
+        }
+    }
+    
+    function checkPass() {
+        const secretWord = document.getElementById('v_pass').value.toLowerCase();
+        if(secretWord.includes("forever us")) {
+            next('w10');
+            renderMemoryTreasures();
+        } else {
+            alert("💑 Our special word is 'forever us' — type it and let's celebrate our love.");
+        }
+    }
+    
+    // Romantic memory collection — moments we share
+    const memories = [
+        { title: "Our First Date", emoji: "💕", img: "https://images.pexels.com/photos/1048099/pexels-photo-1048099.jpeg?auto=compress&cs=tinysrgb&w=400", desc: "The night everything felt right." },
+        { title: "That Time We Laughed", emoji: "😂", img: "https://images.pexels.com/photos/1587009/pexels-photo-1587009.jpeg?auto=compress&cs=tinysrgb&w=400", desc: "Until we couldn't breathe." },
+        { title: "Our First Kiss", emoji: "💋", img: "https://images.pexels.com/photos/1024989/pexels-photo-1024989.jpeg?auto=compress&cs=tinysrgb&w=400", desc: "Time stood still." },
+        { title: "Deep Talks at 2AM", emoji: "🌙", img: "https://images.pexels.com/photos/1449775/pexels-photo-1449775.jpeg?auto=compress&cs=tinysrgb&w=400", desc: "Our souls connecting." },
+        { title: "Adventure Together", emoji: "✈️", img: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=400", desc: "Exploring the world, hand in hand." },
+        { title: "Quiet Comfort", emoji: "🛋️", img: "https://images.pexels.com/photos/6646860/pexels-photo-6646860.jpeg?auto=compress&cs=tinysrgb&w=400", desc: "Just being together." }
+    ];
+    
+    function renderMemoryTreasures() {
+        const container = document.getElementById('memoryGrid');
+        if(!container) return;
+        container.innerHTML = "";
+        memories.forEach((mem, idx) => {
+            const card = document.createElement('div');
+            card.className = "memory-card";
+            card.innerHTML = `
+                <div class="memory-emoji">${mem.emoji}</div>
+                <div class="memory-title">${mem.title}</div>
+            `;
+            card.onclick = () => {
+                selectedMemory = mem.title;
+                container.style.display = "none";
+                document.getElementById('treasure-title').innerHTML = `✨ Our ${mem.title} ✨`;
+                const imgElem = document.getElementById('reveal-img');
+                imgElem.src = mem.img;
+                imgElem.style.display = "block";
+                const shareBtn = document.getElementById('shareBtn');
+                if(shareBtn) shareBtn.style.display = "inline-block";
+                // add floating hearts celebration
+                for(let i=0;i<20;i++) setTimeout(() => spawnLoveElement(), i*60);
+            };
+            container.appendChild(card);
+        });
+    }
+    
+    function shareOurLove() {
+        const nickname = document.getElementById('v_nickname')?.value || "My Love";
+        const memoryText = document.getElementById('v_memory')?.value || "the moment we found each other";
+        const specialPlace = document.getElementById('v_place')?.value || "wherever you are";
+        const loveThing = document.getElementById('v_love')?.value || "everything about you";
+        const promise = document.getElementById('v_promise')?.value || "to love you endlessly";
+        const memoryChosen = selectedMemory || "Our Beautiful Memory";
+        
+        const loveMessage = `💖 *TO MY FOREVER LOVE* 💖\n\n` +
+            `✨ *My name for you:* ${nickname}\n` +
+            `📖 *How we began:* ${memoryText}\n` +
+            `🏠 *Our special place:* ${specialPlace}\n` +
+            `💗 *What makes my heart race:* ${loveThing}\n` +
+            `🤝 *Our promise:* ${promise}\n` +
+            `🎁 *Memory we celebrated:* ${memoryChosen}\n\n` +
+            `“Every day with you is a gift. I love you, endlessly.” — Yours, forever. ❤️`;
+        
+        window.open(`https://wa.me/${myPhone}?text=${encodeURIComponent(loveMessage)}`, '_blank');
+    }
+    
+    function sendOurWish() {
+        const nickname = document.getElementById('v_nickname')?.value || "Love";
+        const futureWish = document.getElementById('v_future')?.value || "more beautiful moments together";
+        const msg = `💕 *From Your Love* 💕\n\nMy ${nickname},\nI can't wait for: ${futureWish}\n\nYou mean everything to me.`;
+        window.open(`https://wa.me/${myPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    
+    // Floating romantic elements
+    function spawnLoveElement() {
+        const elem = document.createElement('div');
+        elem.className = 'floating-love';
+        const icons = ['❤️', '💖', '💕', '💗', '✨', '🌹', '🌸', '💫'];
+        elem.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+        elem.style.left = Math.random() * 100 + '%';
+        elem.style.fontSize = (Math.random() * 28 + 18) + 'px';
+        elem.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        elem.style.opacity = Math.random() * 0.7 + 0.3;
+        document.body.appendChild(elem);
+        setTimeout(() => elem.remove(), 4800);
+    }
+    
+    function spawnFloatingHearts(count) {
+        for(let i=0;i<count;i++) setTimeout(() => spawnLoveElement(), i * 100);
+    }
+    
+    setInterval(() => {
+        if(document.querySelector('.window.active')) spawnLoveElement();
+    }, 2000);
+    
+    document.body.addEventListener('click', () => {
+        if(!musicStarted) {
+            const audio = document.getElementById('love-music');
+            audio.volume = 0.38;
+            audio.play().catch(e=>{});
+            musicStarted = true;
+        }
+    }, { once: true });
+    
+    console.log("Our love journey — celebrating us.");
+</script>
+</body>
+</html>
